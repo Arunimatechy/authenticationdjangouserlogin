@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>My Tasks</h1>
+    {% extends 'todo/base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1 class="page-title">My Tasks</h1>
+    <a href="{% url 'logout' %}" class="link">Logout</a>
+</div>
+
+<a href="{% url 'task-create' %}" class="link">+ Add New Task</a>
+<hr>
+
+<ul class="task-list">
+    {% for task in tasks %}
+        <li class="task-item">
+            {% if task.complete %}
+                <span class="task-complete">{{ task.title }}</span>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+
+            <span class="task-actions">
+                <a href="{% url 'task-update' task.id %}" class="link">Edit</a> |
+                <a href="{% url 'task-delete' task.id %}" class="link">Delete</a> |
+                <a href="{% url 'task-detail' task.id %}" class="link">View</a>
+            </span>
+        </li>
+    {% empty %}
+        <p>No tasks yet.</p>
+    {% endfor %}
+</ul>
+{% endblock %}
+
+
+</body>
+</html>

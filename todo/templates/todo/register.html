@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   {% extends 'todo/base.html' %}
+
+{% block content %}
+<h1 class="page-title">Register</h1>
+
+<form method="POST" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="form-button">Register</button>
+</form>
+
+<p>
+    Have an account?
+    <a href="{% url 'login' %}" class="link">Login here</a>
+</p>
+{% endblock %}
+
+</body>
+</html>
